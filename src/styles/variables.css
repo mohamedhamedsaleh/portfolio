@@ -1,0 +1,43 @@
+/* src/styles/variables.css */
+
+:root {
+  /* Background Colors - Using oklch */
+  --bg-primary: oklch(0.145 0 0);
+  --bg-secondary: oklch(0.18 0 0);
+  --bg-tertiary: oklch(0.22 0 0);
+  --bg-hover: oklch(0.26 0 0);
+  
+  /* Text Colors */
+  --text-primary: oklch(0.985 0 0);
+  --text-secondary: oklch(0.75 0 0);
+  --text-muted: oklch(0.55 0 0);
+  
+  /* Accent Colors */
+  --accent: #ff6b35;
+  --accent-hover: #ff8555;
+  --accent-secondary: #ffc857;
+  
+  /* Borders */
+  --border-color: oklch(0.25 0 0);
+  --border-light: oklch(0.30 0 0);
+  
+  /* Glass Effect */
+  --glass-bg: oklch(0.18 0 0 / 70%);
+  --glass-border: oklch(0.30 0 0 / 50%);
+  
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Spacing */
+  --section-padding: 120px;
+  --container-max: 1200px;
+  --container-padding: 24px;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 100px;
+}

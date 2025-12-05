@@ -1,0 +1,43 @@
+/* src/components/layout/Footer/Footer.css */
+
+.footer {
+  padding: 60px 0;
+  border-top: 1px solid oklch(0.25 0 0 / 50%);
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.footer.out,
+.footer.changing {
+  opacity: 0;
+}
+
+.footer.in {
+  animation: fadeIn 0.5s ease forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-content p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}

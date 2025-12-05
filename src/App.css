@@ -1,0 +1,47 @@
+/* src/App.css - Import all component styles */
+
+/* Layout Components */
+@import './components/layout/Navbar/Navbar.css';
+@import './components/layout/Footer/Footer.css';
+@import './components/layout/CircularMenu/CircularMenu.css';
+@import './components/layout/LanguageTransition/LanguageTransition.css';
+
+/* Section Components */
+@import './components/sections/Hero/Hero.css';
+@import './components/sections/About/About.css';
+@import './components/sections/Skills/Skills.css';
+@import './components/sections/Projects/Projects.css';
+@import './components/sections/Contact/Contact.css';
+
+/* App Styles */
+.app {
+  position: relative;
+}
+
+.main-content {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.main-content.out {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.main-content.changing {
+  opacity: 0;
+}
+
+.main-content.in {
+  animation: fadeInContent 0.5s ease forwards;
+}
+
+@keyframes fadeInContent {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

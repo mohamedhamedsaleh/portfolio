@@ -1,0 +1,64 @@
+/* src/components/layout/LanguageTransition/LanguageTransition.css */
+
+.lang-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.lang-transition-overlay.out,
+.lang-transition-overlay.changing,
+.lang-transition-overlay.in {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.transition-circle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: all 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.lang-transition-overlay.out .transition-circle,
+.lang-transition-overlay.changing .transition-circle {
+  width: 200vmax;
+  height: 200vmax;
+}
+
+.lang-transition-overlay.in .transition-circle {
+  width: 0;
+  height: 0;
+  transition: all 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
+}
+
+.transition-text {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  color: var(--bg-primary);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+}
+
+.lang-transition-overlay.out .transition-text,
+.lang-transition-overlay.changing .transition-text {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0.2s;
+}
+
+.lang-transition-overlay.in .transition-text {
+  opacity: 0;
+  transform: scale(1.2);
+  transition-delay: 0s;
+}

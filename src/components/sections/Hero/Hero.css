@@ -1,0 +1,240 @@
+/* src/components/sections/Hero/Hero.css */
+
+.hero {
+  min-height: 100vh;
+  min-height: 100dvh; /* للموبايل */
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 100px 0 60px; /* قللت الـ padding */
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px; /* قللت الـ gap */
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero-greeting {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 12px; /* قللت */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero-name {
+  font-size: clamp(2.5rem, 6vw, 4.5rem); /* قللت شوية */
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px; /* قللت */
+}
+
+.hero-title {
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem); /* قللت شوية */
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 20px; /* قللت */
+}
+
+.hero-subtitle {
+  font-size: 1rem; /* قللت */
+  color: var(--text-secondary);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 36px; /* قللت */
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 48px; /* قللت */
+}
+
+.hero-socials {
+  display: flex;
+  gap: 20px; /* قللت */
+}
+
+.hero-socials a {
+  width: 44px; /* قللت */
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  transition: var(--transition-fast);
+}
+
+.hero-socials a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* Visual */
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.visual-circle {
+  width: 250px; /* قللت */
+  height: 250px;
+  border-radius: 50%;
+  background: oklch(0.18 0 0 / 60%);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem; /* قللت */
+  font-weight: 800;
+  color: var(--accent);
+  position: relative;
+  z-index: 2;
+}
+
+.visual-orbit {
+  position: absolute;
+  width: 340px; /* قللت */
+  height: 340px;
+  border: 1px dashed oklch(0.30 0 0 / 50%);
+  border-radius: 50%;
+  animation: spin 30s linear infinite;
+}
+
+.visual-orbit::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Scroll Hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 24px; /* قللت */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px; /* قللت */
+}
+
+.scroll-hint span {
+  font-size: 0.7rem; /* قللت */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px; /* قللت */
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .hero {
+    padding: 80px 0 50px;
+  }
+
+  .hero .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .hero-subtitle {
+    margin: 0 auto 36px;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+
+  .hero-socials {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    order: -1;
+    margin-bottom: 20px;
+  }
+
+  .visual-circle {
+    width: 180px;
+    height: 180px;
+    font-size: 2.5rem;
+  }
+
+  .visual-orbit {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@media (max-height: 700px) {
+  .hero {
+    padding: 70px 0 40px;
+  }
+  
+  .hero-subtitle {
+    margin-bottom: 24px;
+  }
+  
+  .hero-actions {
+    margin-bottom: 32px;
+  }
+  
+  .visual-circle {
+    width: 200px;
+    height: 200px;
+  }
+  
+  .visual-orbit {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .scroll-hint {
+    bottom: 16px;
+  }
+  
+  .scroll-line {
+    height: 30px;
+  }
+}
